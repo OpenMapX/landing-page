@@ -1,0 +1,25 @@
+---
+import { city } from '../content/hamburg';
+import MapCredits from './MapCredits.astro';
+import Icon from './Icon.astro';
+---
+<figure>
+  <a class="city" href={city.url}>
+    <img src={city.src} alt={city.alt} width="1440" height="900" loading="lazy" decoding="async" />
+  </a>
+  <a class="full text-link" href={city.src}>View the full canal map<Icon name="external" /></a>
+  <figcaption><MapCredits desktopOnly /></figcaption>
+</figure>
+
+<style>
+  figure { min-width: 0; }
+  .city { display: block; }
+  .full { display: none; }
+  img { border-radius: var(--radius); box-shadow: var(--shadow); }
+  figcaption { margin-top: 1rem; }
+  @media (width <= 40rem) {
+    .city { display: none; }
+    .full { display: inline-flex; }
+    figcaption { margin-top: .5rem; }
+  }
+</style>

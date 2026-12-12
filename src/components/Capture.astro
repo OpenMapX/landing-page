@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  mobile: string;
+  alt: string;
+}
+const { src, mobile, alt } = Astro.props;
+---
+<picture>
+  <source media="(max-width: 40rem)" srcset={mobile} width="450" height="780" />
+  <img {src} {alt} width="1440" height="900" loading="lazy" decoding="async" />
+</picture>
+
+<style>
+  img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+  @media (width <= 40rem) {
+    img { max-width: 28.125rem; margin-inline: auto; }
+  }
+</style>
