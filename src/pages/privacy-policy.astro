@@ -1,0 +1,81 @@
+---
+import Article from '../layouts/Article.astro';
+import { legalConfig } from '../lib/legalConfig';
+---
+<Article
+  title="Website privacy policy"
+  description="How this website handles request data and browser preferences."
+  updatedAt="2026-10-23"
+>
+  <h2>1. Scope</h2>
+
+  <p>This policy covers the OpenMapX website at <a href="https://openmapx.org">openmapx.org</a>.
+  The application at openmapx.com has a separate <a href="https://openmapx.com/privacy">privacy policy</a>
+  covering accounts, saved places, location use, and data providers. Other OpenMapX
+  instances are operated independently and have their own privacy notices.</p>
+
+  <p>Following a link to GitHub, the documentation, the map application, or another
+  website takes you to a separate service. Its operator and privacy policy apply
+  there.</p>
+
+  <h2>2. Controller and contact</h2>
+
+  <p>The controller responsible for this website is:</p>
+
+  <p>{legalConfig.name}<br />
+  {legalConfig.street}<br />
+  {legalConfig.postalCode} {legalConfig.city}, {legalConfig.country}<br />
+  Email: <a href={`mailto:${legalConfig.privacyEmail}`}>{legalConfig.privacyEmail}</a></p>
+
+  <p>We are not required to designate a data protection officer for this website.
+  Send data-protection questions or requests to the address above.</p>
+
+  <h2>3. Request data and hosting</h2>
+
+  <p>This is a static website. Serving it involves processing your IP address and
+  request details, such as the time, requested URL, referrer when supplied, and
+  browser user-agent. Request logs help operate the site and investigate errors
+  or abuse. The legal basis is Art. 6(1)(f) GDPR: our legitimate interest in
+  providing and securing the website.</p>
+
+  <p>We delete request logs after {legalConfig.logRetentionDays} days.</p>
+
+  {legalConfig.hostingProvider && (
+    <p>
+      The hosting provider is {legalConfig.hostingProvider}.
+      {legalConfig.hostingLocations && <>The hosting locations are {legalConfig.hostingLocations}.</>}
+      The provider processes request data to host and serve the website.
+      A data-processing agreement is in place where required.
+    </p>
+  )}
+
+  <h2>4. Browser storage and assets</h2>
+
+  <p>The site uses local storage for functional preferences, including your light or
+  dark theme choice. You can remove these preferences by clearing this site's
+  browser data. This website does not offer user accounts or store the places
+  you save in the OpenMapX application.</p>
+
+  <p>Fonts, scripts, and images are served with the site. We do not load third-party
+  analytics or advertising scripts, set analytics or advertising cookies, or
+  build advertising profiles from visits to this website.</p>
+
+  <h2>5. Your rights</h2>
+
+  <p>Under the GDPR, you may have rights to access, correct, erase, restrict, or
+  receive a portable copy of your personal data, and to object to processing
+  based on legitimate interests. These rights apply subject to the conditions
+  in the GDPR. You also have the right to complain to a data-protection
+  supervisory authority.</p>
+
+  <p>Contact <a href={`mailto:${legalConfig.privacyEmail}`}>{legalConfig.privacyEmail}</a>
+  to make a request about this website. For data held by an OpenMapX application
+  instance, contact that instance's operator using its privacy notice.</p>
+
+  <h2>6. Security and changes</h2>
+
+  <p>We use technical and organizational measures to protect the website and request
+  data. No internet service can guarantee complete security.</p>
+
+  <p>When this policy changes, we update the date shown above.</p>
+</Article>

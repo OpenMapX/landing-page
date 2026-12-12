@@ -1,0 +1,58 @@
+---
+import Article from '../layouts/Article.astro';
+import { legalConfig } from '../lib/legalConfig';
+---
+<Article
+  title="Trademark policy"
+  description="How you may and may not use the OpenMapX name and logo."
+  updatedAt="2026-10-23"
+>
+  <p>OpenMapX's software is free and open source under the licenses in the
+  <a href="https://github.com/OpenMapX/openmapx/blob/main/LICENSING.md">licensing overview</a>.
+  Those code licenses do not grant trademark rights to the OpenMapX name or logo,
+  which are trademarks of {legalConfig.name}.</p>
+
+  <p>You can use, modify, and share the software under its licenses. The permissions
+  below explain how you may refer to OpenMapX and when you need permission to use
+  its name or logo.</p>
+
+  <h2>1. Marks this policy covers</h2>
+
+  <p>The word mark <strong>"OpenMapX"</strong> and the <strong>OpenMapX logo</strong>, in any form, including confusingly similar names and stylizations.</p>
+
+  <h2>2. What you may do without asking</h2>
+
+  <ul>
+    <li><strong>Run OpenMapX.</strong> Operate your own instance — modified or unmodified — and tell people it runs OpenMapX.</li>
+    <li><strong>Refer to OpenMapX truthfully.</strong> Use the name in factual, referential ways: "compatible with OpenMapX," "an integration for OpenMapX," "built on OpenMapX," or "derived from the OpenMapX source code."</li>
+    <li><strong>Keep the marks as shipped.</strong> Leave the OpenMapX name and logo where they already appear in the unmodified software and its documentation.</li>
+    <li><strong>Write and talk about OpenMapX</strong> in articles, tutorials, talks, and community content, and run user groups or meetups about it.</li>
+  </ul>
+
+  <h2>3. What requires our written permission</h2>
+
+  <ul>
+    <li>Using "OpenMapX" (or a confusingly similar name) as, or as part of, the name of <strong>your own product, company, service, app, domain name, or social-media handle</strong>.</li>
+    <li>Branding a <strong>modified or forked</strong> version of the software as "OpenMapX," or in a way that suggests it is the official project.</li>
+    <li>Using the OpenMapX <strong>logo</strong> in a modified form, or in any way that implies endorsement, sponsorship, or affiliation that doesn't exist.</li>
+    <li>Selling <strong>merchandise</strong> bearing the OpenMapX name or logo.</li>
+  </ul>
+
+  <p>If you run a commercial service based on OpenMapX, you may state that fact truthfully ("powered by OpenMapX"), but you may not name or brand the service as OpenMapX without permission.</p>
+
+  <h2>4. Using the name correctly</h2>
+
+  <p>When you refer to OpenMapX, use it as an adjective followed by a generic noun — "the OpenMapX project," "an OpenMapX instance," "an OpenMapX integration" — rather than as your own product or company name, and don't alter the spelling or capitalization.</p>
+
+  <h2>5. Requesting permission</h2>
+
+  <p>We're happy to discuss reasonable uses. Email <a href={`mailto:${legalConfig.trademarkEmail}`}>{legalConfig.trademarkEmail}</a> describing what you'd like to do. If we don't respond within 14 days, please assume the request is not granted.</p>
+
+  <h2>6. Reporting misuse</h2>
+
+  <p>If you see the OpenMapX name or logo used in a way that's confusing or implies an affiliation that doesn't exist, let us know at the address above.</p>
+
+  <hr />
+
+  <p>This policy may be updated over time. It does not change the terms of any code license, and nothing here limits rights you already have under trademark law (such as nominative fair use).</p>
+</Article>

@@ -1,0 +1,14 @@
+---
+import Article from '../../layouts/Article.astro';
+import { Content } from '../../content/hello-openmapx.md';
+import { post } from '../../lib/blog';
+import { dateLabel } from '../../lib/date';
+---
+<Article title={post.title} description={post.description} article={post}>
+  <p slot="before">
+    <a href="/blog">Blog</a> · {post.authors.join(', ')} ·
+    <time datetime={post.publishedAt}>{dateLabel(post.publishedAt)}</time>
+  </p>
+  <Content />
+  <p>Updated <time datetime={post.modifiedAt}>{dateLabel(post.modifiedAt)}</time></p>
+</Article>

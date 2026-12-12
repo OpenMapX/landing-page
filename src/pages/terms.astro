@@ -1,0 +1,33 @@
+---
+import Article from '../layouts/Article.astro';
+import { legalConfig } from '../lib/legalConfig';
+---
+<Article
+  title="Website terms of use"
+  description="The terms that govern your use of the OpenMapX website."
+  updatedAt="2026-10-23"
+>
+  <h2>1. Scope</h2>
+
+  <p>These terms govern your use of the OpenMapX marketing website at <a href="https://openmapx.org">openmapx.org</a>. The OpenMapX application at openmapx.com has separate <a href="https://openmapx.com/terms">terms of service</a>. Other instances are governed by their operators' terms.</p>
+
+  <h2>2. Availability</h2>
+
+  <p>This website is provided on an "as is" and "as available" basis, without warranty of any kind. We may change, suspend, or discontinue any part of it at any time. Your statutory rights remain unaffected.</p>
+
+  <h2>3. Software, website, and trademarks</h2>
+
+  <p>The OpenMapX application is free and open-source software. Its product code uses AGPL-3.0-or-later; selected libraries and the extension SDK use Apache-2.0. See the <a href="https://github.com/OpenMapX/openmapx/blob/main/LICENSING.md">licensing overview</a> for the scope of each license. Third-party components and datasets retain their own licenses.</p>
+
+  <p>This website is a separate project built on Immich's MIT-licensed static-pages code. Its <a href="https://github.com/OpenMapX/landing-page/blob/main/LICENSE">source and license</a> are available on GitHub.</p>
+
+  <p>Use of the OpenMapX name and logo follows the <a href="/trademark">trademark policy</a>, including its permitted uses without prior permission.</p>
+
+  <h2>4. Governing law</h2>
+
+  <p>These terms are governed by the laws of {legalConfig.jurisdiction}, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). Mandatory consumer-protection provisions of your country of residence remain unaffected.</p>
+
+  <h2>5. Contact</h2>
+
+  <p>Questions: <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>.</p>
+</Article>
