@@ -1,5 +1,7 @@
 node_modules
 .astro
 dist
+.svelte-kit
+build
 .git
 .env.*
