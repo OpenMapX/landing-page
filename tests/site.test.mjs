@@ -31,7 +31,6 @@ test('every page is discoverable, structured and canonical', () => {
     assert.ok(doc.querySelector('meta[name=description]').content);
     assert.equal(doc.querySelector('link[rel=canonical]').href, origin + path);
     assert.equal(doc.querySelector('meta[property="og:url"]').content, origin + path);
-    assert.equal(doc.querySelector('meta[property="og:image"]').content, origin + '/img/social-preview.png');
     assert.equal(doc.querySelectorAll('link[rel=alternate]').length, 3);
     const ids = [...doc.querySelectorAll('[id]')].map(node => node.id);
     assert.equal(new Set(ids).size, ids.length, path);
@@ -39,6 +38,30 @@ test('every page is discoverable, structured and canonical', () => {
   assert.ok(pages.get('/download').getElementById('offline'));
   assert.ok(readFileSync('dist/milestones/index.html', 'utf8').includes('url=/roadmap'));
   assert.match(readFileSync('dist/404.html', 'utf8'), /content="noindex"/);
+});
+
+test('social cards describe the folded map and headline on both platforms', () => {
+  const image = origin + '/img/social-preview.png';
+  for (const doc of pages.values()) {
+    assert.equal(doc.querySelector('meta[property="og:image"]').content, image);
+    assert.equal(doc.querySelector('meta[property="og:image:width"]').content, '1200');
+    assert.equal(doc.querySelector('meta[property="og:image:height"]').content, '630');
+    assert.equal(doc.querySelector('meta[name="twitter:image"]').content, image);
+    const alt = doc.querySelector('meta[property="og:image:alt"]').content;
+    assert.match(alt, /open-source maps for everyday trips/i);
+    assert.match(alt, /folded.*map/i);
+    assert.match(alt, /Hamburg/);
+    assert.equal(doc.querySelector('meta[name="twitter:image:alt"]').content, alt);
+  }
+});
+
+test('pages offer only the small favicon for browser tabs', () => {
+  for (const doc of pages.values()) {
+    const icons = [...doc.querySelectorAll('link[rel~=icon]')];
+    assert.deepEqual(icons.map(icon => icon.href), [origin + '/favicon.ico']);
+    assert.equal(doc.querySelector('link[rel=apple-touch-icon]').href, origin + '/apple-touch-icon.png');
+  }
+  assert.ok(statSync('dist/favicon.ico').size < 16 * 1024);
 });
 
 test('local pages, fragments, styles, scripts and responsive assets resolve without third-party loads', () => {

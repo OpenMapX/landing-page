@@ -34,7 +34,10 @@ the health check and missing pages without joining the proxy network.
   Keep the original framing and linked attribution when replacing a capture.
   [NOTICE.md](NOTICE.md) records licences and project history.
 - [Site settings](src/site.ts) hold the brand, destinations, navigation and
-  feeds. [Global CSS](src/styles/global.css) defines the palette, typography,
+  feeds. Update the shared Open Graph and Twitter alt text when replacing
+  the 1200 × 630 social preview. Browser tabs use the 16 and 32 px images
+  in `favicon.ico`. The 512 px PNG remains available at its original URL.
+  [Global CSS](src/styles/global.css) defines the palette, typography,
   spacing and controls. The local Latin variable font loads once.
 - [Hamburg content](src/content/hamburg.ts) supplies the examples to the
   [comparison](src/components/Comparison.astro). Link to the public map
@@ -102,7 +105,8 @@ covers a subset of the guidance. Check these behaviours in a browser too.
    the selected state, label, panel and caption with a screen reader.
 4. With an empty cache, confirm the hero has high priority and only the
    active journey picture loads until another mode is selected. Check that
-   all resources come from the website. No map provider requests are needed.
+   only the matching canal image loads and the tab icon uses `favicon.ico`.
+   All resources come from the website. No map provider requests are needed.
 
 ## Operator details and packaging
 

@@ -2,6 +2,7 @@ export const brand = {
   name: 'OpenMapX',
   mark: '/img/mark.png',
   preview: '/img/social-preview.png',
+  previewAlt: 'OpenMapX — Open-source maps for everyday trips. A folded map of Hamburg shows a blue route from the station to the Elbphilharmonie.',
   app: 'https://openmapx.com',
   docs: 'https://docs.openmapx.org',
   source: 'https://github.com/OpenMapX/openmapx',
