@@ -1,17 +1,18 @@
 ---
-interface Props {
-  credit?: { label: string; url: string };
-  mobileOnly?: boolean;
-  desktopOnly?: boolean;
-}
-const { credit, mobileOnly, desktopOnly } = Astro.props;
+type Props =
+  | { kind: 'city'; credit?: never }
+  | { kind: 'route' | 'mobile-route'; credit: { label: string; url: string } };
+
+const { kind, credit } = Astro.props;
 ---
 <small class="credits">
   <a href="https://openmaptiles.org/">© OpenMapTiles</a>,
-  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>{credit && <>, <a href={credit.url}>{credit.label}</a></>}{!mobileOnly && (
-    <span class:list={{ desktop: !desktopOnly }}>, <a href="https://www.dwd.de/">DWD</a> via <a href="https://brightsky.dev/">Bright Sky</a> (modified data)</span>
-  )}{!desktopOnly && (
-    <span class:list={{ mobile: !mobileOnly }}>, <a href="https://mapterhorn.com/attribution/">Mapterhorn</a></span>
+  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>{credit && (
+    <>, <a href={credit.url}>{credit.label}</a></>
+  )}{kind !== 'mobile-route' && (
+    <span class="desktop">, <a href="https://www.dwd.de/">DWD</a> via <a href="https://brightsky.dev/">Bright Sky</a> (modified data)</span>
+  )}{kind !== 'city' && (
+    <span class:list={{ mobile: kind === 'route' }}>, <a href="https://mapterhorn.com/attribution/">Mapterhorn</a></span>
   )}
 </small>
 

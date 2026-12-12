@@ -75,7 +75,7 @@ test('local pages, fragments, styles, scripts and responsive assets resolve with
   assert.ok(home.querySelector('link[as=font][crossorigin]').href.endsWith('.woff2'));
 });
 
-test('navigation and complete, credited examples work without scripts', () => {
+test('navigation and complete journey examples work without scripts', () => {
   const button = home.querySelector('[popovertarget]');
   const menu = home.getElementById(button.getAttribute('popovertarget'));
   assert.ok(menu.hasAttribute('popover'));
@@ -90,10 +90,6 @@ test('navigation and complete, credited examples work without scripts', () => {
     assert.equal(panel.querySelector('picture source').srcset, `/art/${mode}-mobile.webp`);
     const caption = panel.querySelector('figcaption');
     assert.ok(caption.querySelector('a[href="https://openmapx.com/?map=53.5473,9.995,14"]'));
-    for (const source of ['OpenMapTiles', 'OpenStreetMap', 'Mapterhorn', 'DWD', 'Bright Sky',
-      { cycle: 'BRouter', walk: 'Valhalla', transit: 'Transitous' }[mode]]) {
-      assert.ok([...caption.querySelectorAll('a')].some(a => a.textContent.includes(source)), source);
-    }
   }
 });
 

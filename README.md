@@ -17,9 +17,11 @@ pnpm dev
 `dist/`. Use `pnpm preview` to inspect that build locally.
 
 `pnpm test` rebuilds and runs Node tests on the generated pages, assets,
-internal links, feeds, metadata, theme and comparison. Two temporary builds
-under `.astro/` exercise the legal defaults and synthetic overrides. The tests
-leave the regular build and any local operator file in place.
+internal links, feeds, metadata, theme and comparison. The capture tests use
+the built HTML and CSS in jsdom at 390, 640, 641 and 1280 CSS pixels to check
+the picture sources, dimensions, destinations and visible credit links.
+Two temporary builds under `.astro/` exercise the legal defaults and synthetic
+overrides. The tests leave the regular build and any local operator file in place.
 
 `pnpm test:container` needs Docker with Compose and curl. It checks the
 Compose configuration, builds the image and runs nginx on a disposable
@@ -45,6 +47,21 @@ the health check and missing pages without joining the proxy network.
 - Product copy was checked against [bb4800e30](https://github.com/OpenMapX/openmapx/tree/bb4800e309f18f438e27eaca1fdaf11bfc6638c8).
   Check current product source and docs before changing claims. Availability
   on a particular instance depends on its version, configuration and providers.
+
+### Hamburg captures and credits
+
+The home and Features pages share [CityView](src/components/CityView.astro).
+Its picture and label open the [tilted canal view](https://openmapx.com/?map=53.54294,9.9926,16.3,-28,55).
+Set the intrinsic image dimensions in [Capture](src/components/Capture.astro).
+Keep its 40rem breakpoint aligned with [MapCredits](src/components/MapCredits.astro).
+Every capture credits OpenMapTiles and OpenStreetMap contributors.
+Routes also credit BRouter, Valhalla or Transitous and its data sources.
+
+| Capture | Up to 40rem | Above 40rem |
+| --- | --- | --- |
+| Canal | 560 × 540, base credits only | 1440 × 900, add DWD via Bright Sky (modified data) |
+| Home routes | 450 × 780, add Mapterhorn | 1440 × 900, add DWD via Bright Sky (modified data) |
+| Features transit | 450 × 780, add Mapterhorn | 450 × 780, add Mapterhorn |
 
 ## Interaction and performance checks
 
@@ -75,8 +92,9 @@ covers a subset of the guidance. Check these behaviours in a browser too.
 
 1. At 320, 390, 768, 1024, 1280 and 1440 CSS pixels, inspect both themes,
    reflow at 200% zoom and check that all map corners and source lines fit.
-   Phones use the portrait route captures. The desktop-only city view has a
-   full-size image link on phones.
+   On home and Features, check both sides of 40rem against the table above.
+   Throttle image loading and confirm the canal picture reserves its space.
+   Check that the picture and label form one focusable link to the tilted map.
 2. Check the skip link, visible focus, native menu dismissal with Escape,
    system preference changes and a persisted override after reload. Repeat
    with storage blocked, reduced motion and scripting disabled.

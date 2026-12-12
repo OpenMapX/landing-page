@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import Capture from './Capture.astro';
 import MapCredits from './MapCredits.astro';
 
-interface Example extends ComponentProps<typeof Capture> {
+interface Example extends Omit<ComponentProps<typeof Capture>, 'kind'> {
   id: string;
   label: string;
   icon: ComponentProps<typeof Icon>['name'];
@@ -39,10 +39,10 @@ const { title, subtitle, label, action, examples, note } = Astro.props;
     {examples.map((example, index) => (
       <ui-tabs-panel value={example.id} keep-mounted>
         <figure>
-          {index === 0 ? <Capture {...example} /> : (
+          {index === 0 ? <Capture kind="route" {...example} /> : (
             <>
-              <template><Capture {...example} /></template>
-              <noscript><Capture {...example} /></noscript>
+              <template><Capture kind="route" {...example} /></template>
+              <noscript><Capture kind="route" {...example} /></noscript>
             </>
           )}
           <figcaption>
@@ -51,7 +51,7 @@ const { title, subtitle, label, action, examples, note } = Astro.props;
               <p class="note">{note}</p>
             </div>
             <a class="text-link" href={action.url}>{action.label}<Icon name="external" /></a>
-            <MapCredits credit={example.credit} />
+            <MapCredits kind="route" credit={example.credit} />
           </figcaption>
         </figure>
       </ui-tabs-panel>

@@ -40,6 +40,7 @@ export const hamburg = {
 
 export const city = {
   src: '/art/city.webp',
+  mobile: '/art/city-mobile.webp',
   alt: 'A tilted view of the canals, bridges and cafés around Sandtorpark in Hamburg.',
-  url: `${brand.app}/?map=53.54294,9.9926,16`,
+  url: `${brand.app}/?map=53.54294,9.9926,16.3,-28,55`,
 };
