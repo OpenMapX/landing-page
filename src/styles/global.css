@@ -1,0 +1,120 @@
+@import "@ui-sdk/core/layer.css";
+
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fcfdf9, #0b1c15);
+  --ink: light-dark(#10271c, #f1f8f2);
+  --muted: light-dark(#45574f, #bfd0c5);
+  --leaf: light-dark(#207e23, #96e48f);
+  --link: light-dark(#196d23, #a2ed9e);
+  --on-leaf: light-dark(white, #0b2813);
+  --mist: light-dark(#e8f2eb, #193329);
+  --line: light-dark(#ccd9cf, #365547);
+  --forest: #103526;
+  --ring: 3px solid light-dark(#1266bc, #8ec8ff);
+  --shadow: 0 12px 36px light-dark(rgb(16 53 38 / 10%), rgb(0 0 0 / 25%));
+  --gutter: clamp(1.125rem, 6.25vw, 6rem);
+  --space: clamp(4rem, 8vw, 7rem);
+  --measure: 62ch;
+  --display: clamp(2.45rem, 1.5rem + 3vw, 4rem);
+  --section: clamp(1.85rem, 1.2rem + 1.75vw, 2.75rem);
+  --lead: clamp(1.125rem, 1rem + .35vw, 1.35rem);
+  --radius: clamp(.85rem, 1.6vw, 1.4rem);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Google Sans Flex", system-ui, sans-serif;
+  accent-color: var(--leaf);
+}
+
+:root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+:root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+@supports not (color: light-dark(black, white)) {
+  :root {
+    --paper: Canvas;
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --leaf: #207e23;
+    --link: LinkText;
+    --on-leaf: white;
+    --mist: ButtonFace;
+    --line: GrayText;
+    --ring: 3px solid Highlight;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+
+body {
+  font-size: clamp(1.0625rem, 1rem + .16vw, 1.1875rem);
+  font-weight: 420;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+
+img, picture { display: block; max-width: 100%; height: auto; }
+svg { flex-shrink: 0; }
+button { padding: 0; border: 0; font: inherit; color: inherit; background: none; cursor: pointer; }
+h1, h2, h3 { font-weight: 640; line-height: 1.09; letter-spacing: -.045em; text-wrap: balance; }
+h1 { font-size: var(--display); }
+h2 { font-size: var(--section); }
+h3 { font-size: 1.42rem; letter-spacing: -.03em; }
+p { text-wrap: pretty; }
+strong { font-weight: 640; }
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: .075em; }
+a:hover { text-decoration-thickness: .13em; }
+:focus-visible { outline: var(--ring); outline-offset: 4px; }
+:target { scroll-margin-block-start: 2rem; }
+.wrap { width: min(100% - 2 * var(--gutter), 75rem); margin-inline: auto; }
+.lead { color: var(--muted); font-size: var(--lead); line-height: 1.48; letter-spacing: -.015em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .875rem; }
+.button, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48em;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  text-decoration: none;
+}
+
+.button {
+  min-block-size: 3.25rem;
+  padding: .8rem 1.45rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--leaf);
+  color: var(--on-leaf);
+  font-size: 1.0625rem;
+  text-align: center;
+}
+
+.button:hover { background: var(--link); }
+.button.secondary { border-color: var(--leaf); color: var(--link); background: transparent; }
+.button.secondary:hover { background: var(--mist); }
+.button svg, .text-link svg { font-size: 1.15em; }
+.text-link:hover { text-decoration: underline; }
+@media (width < 30rem) {
+  .button { min-block-size: 3rem; padding-inline: 1rem; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button, .theme, .menu { transition: background-color .16s ease; }
+  .button:active { scale: .985; }
+}
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  :focus-visible { outline-color: Highlight; }
+}
