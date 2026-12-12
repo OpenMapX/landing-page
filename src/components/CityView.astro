@@ -4,7 +4,7 @@ import MapCredits from './MapCredits.astro';
 import Icon from './Icon.astro';
 ---
 <figure>
-  <a class="city" href={city.url}>
+  <a class="city" href={city.url} aria-label="Explore Sandtorpark in OpenMapX">
     <img src={city.src} alt={city.alt} width="1440" height="900" loading="lazy" decoding="async" />
   </a>
   <a class="full text-link" href={city.src}>View the full canal map<Icon name="external" /></a>

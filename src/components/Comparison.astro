@@ -59,19 +59,7 @@ const { title, subtitle, label, action, examples, note } = Astro.props;
   </ui-tabs>
 </section>
 
-<script>
-  import '@ui-sdk/web/tabs';
-
-  for (const tabs of document.querySelectorAll('ui-tabs')) {
-    tabs.addEventListener('valuechange', ({ detail }) => {
-      // Inert pictures keep unselected examples out of the browser's preload scanner.
-      const template = tabs.querySelector<HTMLTemplateElement>(
-        `ui-tabs-panel[value="${CSS.escape(detail.value ?? '')}"] template`,
-      );
-      if (template) template.replaceWith(template.content);
-    });
-  }
-</script>
+<script src="../lib/comparison.ts"></script>
 
 <style>
   .story { container-type: inline-size; }
