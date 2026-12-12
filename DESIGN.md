@@ -42,11 +42,13 @@ At 1280 px, a roughly 1120 px centred content area starts around x=80. Header ab
 
 The original folded-map artwork (harbour.webp and harbour-small.webp) was created for this design with the built-in OpenAI image generator. It is an illustration, not geographic data. The station, canals and concert hall connect the cover to the actual route below.
 
-The other WebP images are Chrome captures of [OpenMapX](https://openmapx.com) on 12 December 2026 in Hamburg, Germany. They are static examples at 1440 × 900 and 450 × 780. The trip starts at Hamburg Hbf (53.5528, 10.0067) and ends at the Elbphilharmonie (53.54135, 9.9843). The city view looks over the canal district (53.54294, 9.9926). Preserve visible source lines inside the captures and provide legible linked credits adjacent to each displayed map.
+The other WebP images are Chrome captures of [OpenMapX](https://openmapx.com) on 12 December 2026 in Hamburg, Germany. They are static examples at 1440 × 900 and 450 × 780. The trip starts at Hamburg Hbf (53.5528, 10.0067) and ends at the Elbphilharmonie (53.54135, 9.9843). The city view looks over the canal district (53.54294, 9.9926). Its phone version is a dedicated 560 × 540 capture. Preserve visible source lines inside the captures and provide legible linked credits adjacent to each displayed map.
 
 - All captures include [© OpenMapTiles](https://openmaptiles.org/) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - Cycling uses BRouter. Walking uses Valhalla. Public transport is via [Transitous and its data sources](https://transitous.org/sources/).
-- The desktop captures include weather from [DWD](https://www.dwd.de/) via [Bright Sky](https://brightsky.dev/) with modified data. The phone map credits also include [Mapterhorn](https://mapterhorn.com/attribution/).
+- The desktop captures include weather from [DWD](https://www.dwd.de/) via [Bright Sky](https://brightsky.dev/) with modified data. The phone route credits also include [Mapterhorn](https://mapterhorn.com/attribution/).
+
+The small canal view credits OpenMapTiles and OpenStreetMap contributors. The social preview pairs the original artwork with the project mark, type and headline.
 
 ## Delivery
 
