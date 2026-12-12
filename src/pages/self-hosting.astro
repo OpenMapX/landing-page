@@ -1,0 +1,60 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Icon from '../components/Icon.astro';
+import { links } from '../site';
+---
+<Guide title="Self-hosting" description="Run OpenMapX on a Linux server with Docker Compose. Choose where your map tiles, search results, directions and transit timetables come from.">
+  <Fragment slot="actions">
+    <a class="button" href={links.setup}>Follow the setup guide<Icon name="external" /></a>
+    <a class="text-link" href={links.requirements}>Check server requirements<Icon name="external" /></a>
+  </Fragment>
+
+  <section class="split">
+    <h2>Which services belong on your server?</h2>
+    <dl>
+      <dt>Local engines</dt>
+      <dd>Good for a region you know well. Budget for disk space, memory and regular data updates. A larger area takes longer to prepare.</dd>
+      <dt>Hosted providers</dt>
+      <dd>Reduce the work on your server. Check fees, quotas and licence terms. A provider can receive details such as a search query or route endpoints.</dd>
+      <dt>A mix of both</dt>
+      <dd>For example, run a regional router locally and use a hosted search service. Review defaults and fallbacks for each feature.</dd>
+    </dl>
+  </section>
+
+  <div class="split setup">
+    <div class="steps">
+      <section>
+        <h2>Start small</h2>
+        <p>Install the launcher, create an instance directory and configure your domain and credentials. The launcher generates the Compose stack. Start the default services and create the first administrator.</p>
+      </section>
+      <section>
+        <h2>Add one region</h2>
+        <p>Try a route you know. For a local router, download a regional extract and build its routing data. Allow room for the next update and a backup.</p>
+        <a class="text-link" href={links.data}>Prepare regional data<Icon name="external" /></a>
+      </section>
+    </div>
+    <section class="privacy">
+      <h2>What stays private?</h2>
+      <p>Server operators can read account data such as saved lists. External services may handle some requests even on a self-hosted instance.</p>
+      <p>Check which providers receive data and explain your choices to everyone who uses your map.</p>
+      <a class="text-link" href={links.trust}>How OpenMapX handles data<Icon name="external" /></a>
+    </section>
+  </div>
+</Guide>
+
+<style>
+  h2 { max-width: 16ch; }
+  dt { font-weight: 640; font-size: 1.3rem; letter-spacing: -.03em; }
+  dd { color: var(--muted); margin-block-start: .35rem; max-width: 58ch; }
+  dt:not(:first-child) { margin-block-start: 1.75rem; }
+  .privacy {
+    align-self: center;
+    background: var(--forest);
+    color: #f6fdf1;
+    --link: #bcf6ad;
+    --ring: 3px solid #9ed5ff;
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4.6vw, 4rem);
+  }
+  .privacy p { margin-block: 1rem; color: #d8eadd; }
+</style>

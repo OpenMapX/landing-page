@@ -1,0 +1,139 @@
+---
+import Site from '../layouts/Site.astro';
+import Comparison from '../components/Comparison.astro';
+import CityView from '../components/CityView.astro';
+import Icon from '../components/Icon.astro';
+import { brand, links } from '../site';
+import { hamburg } from '../content/hamburg';
+---
+<Site
+  title="Open-source maps for everyday trips"
+  description="Find places, compare routes and catch the next train. Use OpenMapX in your browser or run it on your own server."
+>
+  <section class="wrap hero">
+    <div>
+      <h1>Open-source maps <span>for everyday trips.</span></h1>
+      <p class="lead">
+        Find places, compare routes and catch the next train. Use {brand.name} in your browser
+        or run it on your own server.
+      </p>
+      <div class="actions">
+        <a class="button" href={brand.app}>Open the map<Icon name="external" /></a>
+        <a class="button secondary" href="/self-hosting">Self-host {brand.name}</a>
+      </div>
+    </div>
+    <img class="paper-map" src="/art/harbour.webp"
+      srcset="/art/harbour-small.webp 800w, /art/harbour.webp 1536w"
+      sizes="(max-width: 55rem) 88vw, (max-width: 86rem) 50vw, 680px"
+      width="1536" height="1024" fetchpriority="high"
+      alt="Hamburg’s station, canals and Elbphilharmonie rising from a folded paper map." />
+  </section>
+
+  <Comparison {...hamburg} label="Travel mode" note="These examples show estimates from 12 December 2026. Check the map for current times." />
+
+  <section class="wrap discover">
+    <div>
+      <h2>A little time before the concert?</h2>
+      <p class="lead">
+        Find a café by the canal. Sign in to save it to a list for your next visit,
+        then switch on the transit layer to see how to get back.
+      </p>
+      <a class="text-link" href="/features">Explore the features<Icon name="arrow" /></a>
+    </div>
+    <CityView />
+  </section>
+
+  <section class="hosting">
+    <div class="wrap">
+      <h2>Run {brand.name} on your own server.</h2>
+      <div>
+        <p class="lead">
+          Start with the area you know. You can serve local maps and directions,
+          use hosted providers or mix the two. Your choices shape the cost, coverage
+          and which requests leave your server.
+        </p>
+        <div class="actions">
+          <a class="button" href="/self-hosting">Plan your setup</a>
+          <a class="text-link" href={links.requirements}>Server requirements<Icon name="external" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap invitation">
+    <h2>How does the map work where you live?</h2>
+    <p class="lead">
+      {brand.name} is experimental. Try a trip you know well.
+      If a connection is missing or a turn looks wrong, tell us what you expected.
+    </p>
+    <div class="actions">
+      <a class="button secondary" href="/community">Join the community</a>
+      <a class="text-link" href={links.report}>Report a problem<Icon name="external" /></a>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 47% 53%;
+    align-items: center;
+    padding-block: clamp(2.5rem, 4vw, 4rem) clamp(4.5rem, 6.25vw, 6rem);
+  }
+  h1 {
+    font-size: clamp(2.4rem, .125rem + 4.65vw, 4.125rem);
+    font-weight: 660;
+    letter-spacing: -.055em;
+    line-height: 1.03;
+  }
+  h1 span { display: block; }
+  .hero p { margin-block: 1.45rem 1.9rem; max-width: 18.6em; }
+  .paper-map {
+    width: 107%;
+    max-width: none;
+    rotate: -3deg;
+    filter: drop-shadow(5px 16px 13px rgb(22 46 28 / 12%));
+  }
+  .discover, .hosting .wrap {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    grid-template-columns: 2fr 3fr;
+  }
+  .discover, .hosting, .invitation { padding-block: var(--space); }
+  .discover p, .invitation p { margin-block: 1rem 1.25rem; }
+  .hosting {
+    background: var(--forest);
+    color: #f6fdf1;
+    --leaf: #a6ee97;
+    --on-leaf: #103526;
+    --link: #d3ffca;
+    --ring: 3px solid #9ed5ff;
+    --muted: #d8eadd;
+  }
+  .hosting h2 { font-size: clamp(2.4rem, 1.3rem + 2.65vw, 3.9rem); }
+  .hosting .actions { margin-block-start: 1.7rem; }
+  .invitation { max-width: 38rem; text-align: center; }
+  .invitation .actions { justify-content: center; }
+  .hosting .actions, .invitation .actions { column-gap: 1.5rem; }
+  @media (width <= 68rem) {
+    .hero .actions { gap: .625rem; }
+    .hero .button { font-size: .97rem; padding-inline: 1rem; }
+    .hero p { margin-block: 1.25rem 1.5rem; }
+  }
+  @media (width <= 55rem) {
+    .hero, .discover, .hosting .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero { justify-items: center; gap: 2rem; padding-block: 2.5rem 4rem; }
+    .hero > div { width: min(100%, 33rem); }
+    h1 { font-size: clamp(2rem, .1rem + 9.8vw, 3.9rem); }
+    .hero p { max-width: 22em; }
+    .discover { gap: .75rem; }
+    .paper-map { width: min(103%, 35rem); }
+    .invitation { text-align: start; }
+    .invitation .actions { justify-content: start; }
+  }
+  @media (width < 26rem) {
+    .hero .actions { display: grid; }
+    .hero .button { font-size: 1rem; }
+  }
+</style>

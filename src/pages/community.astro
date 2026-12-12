@@ -1,0 +1,43 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Icon from '../components/Icon.astro';
+import { brand, links } from '../site';
+---
+<Guide title="Community" description="A journey you know by heart makes a good test. Share what you found, ask how to set up a server or help someone read the map in their own language.">
+  <Fragment slot="actions">
+    <a class="button" href={links.discussions}>Join a discussion<Icon name="external" /></a>
+    <a class="text-link" href={brand.source}>Browse the code<Icon name="external" /></a>
+  </Fragment>
+
+  <div class="split">
+    <section>
+      <h2>Found a problem?</h2>
+      <p>Search <a href={links.issues}>existing issues</a> first. Include the steps you took, your browser and what you expected to happen. Keep private addresses out of screenshots.</p>
+      <a class="text-link" href={links.report}>Report a bug or suggest a feature<Icon name="external" /></a>
+      <p>For security issues, follow the <a href={links.security}>private reporting instructions</a>.</p>
+    </section>
+
+    <div class="steps">
+      <section>
+        <h2>Contribute code</h2>
+        <p>The <a href={links.contributing}>contributing guide</a> explains the development setup, tests and how to send a change for review.</p>
+      </section>
+      <section>
+        <h2>Help with words</h2>
+        <p>Improve a label in the <a href={links.translations}>translation files</a> or update the <a href={links.documentation}>documentation</a> with a step you wish you’d known.</p>
+      </section>
+      <section>
+        <h2>Build an extension</h2>
+        <p>Connect a data provider or add an overlay for your region. Extensions can access instance data, so review the code before installing one.</p>
+        <a class="text-link" href={links.extensions}>Read the extension guide<Icon name="external" /></a>
+      </section>
+    </div>
+  </div>
+</Guide>
+
+<style>
+  .split { align-items: start; }
+  .split > section { background: var(--mist); padding: clamp(1.4rem, 3.2vw, 3rem); border-radius: var(--radius); }
+  .split > section p { color: var(--muted); margin-block: 1rem; }
+  .split > section p:last-child { margin-block-end: 0; }
+</style>

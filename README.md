@@ -1,54 +1,128 @@
-# OpenMapX landing page (openmapx.org)
+# OpenMapX website
 
-Static marketing site for OpenMapX, built with SvelteKit + Tailwind on the Immich
-static-pages foundation (MIT). See `UPSTREAM.md` for how to pull upstream improvements.
+[openmapx.org](https://openmapx.org) is a static Astro site. The map runs at
+[openmapx.com](https://openmapx.com). The application and its documentation
+live in [OpenMapX/openmapx](https://github.com/OpenMapX/openmapx).
 
-## Develop
+## Work locally
 
-    pnpm install
-    pnpm dev        # http://localhost:5173
+Use Node 24 and the pnpm version pinned in `package.json`.
 
-## Build / preview
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-    pnpm build      # static output in ./build
-    pnpm preview
+`pnpm check` checks Astro and TypeScript. `pnpm build` writes static files to
+`dist/`. Use `pnpm preview` to inspect that build locally.
 
-## Deploy
+`pnpm test` rebuilds and runs Node tests on the generated pages, assets,
+internal links, feeds, metadata, theme and comparison. The capture tests use
+the built HTML and CSS in jsdom at 390, 640, 641 and 1280 CSS pixels to check
+the picture sources, dimensions, destinations and visible credit links.
+Two temporary builds under `.astro/` exercise the legal defaults and synthetic
+overrides. The tests leave the regular build and any local operator file in place.
 
-The site is statically prerendered (`adapter-static`) and packaged as a small nginx image.
-Build it on the host where you deploy — legal/operator details are baked in at build time
-from a `.env` file (see `.env.example`):
+`pnpm test:container` needs Docker with Compose and curl. It checks the
+Compose configuration, builds the image and runs nginx on a disposable
+loopback port. It verifies clean URLs, feed types, redirects, asset caching,
+the health check and missing pages without joining the proxy network.
 
-    cp .env.example .env        # then fill in the PUBLIC_LEGAL_* values
-    docker build -t openmapx-landing .
+## Content and design
 
-Serve the resulting image behind your reverse proxy (e.g. Traefik) at openmapx.org. The
-legal values are fixed at build time, so rebuild the image to change them. See the
-`Dockerfile` and `nginx.conf`.
+- [DESIGN.md](DESIGN.md) describes the opening spread, source images and credits.
+  Keep the original framing and linked attribution when replacing a capture.
+  [NOTICE.md](NOTICE.md) records licences and project history.
+- [Site settings](src/site.ts) hold the brand, destinations, navigation and
+  feeds. Update the shared Open Graph and Twitter alt text when replacing
+  the 1200 × 630 social preview. Browser tabs use the 16 and 32 px images
+  in `favicon.ico`. The 512 px PNG remains available at its original URL.
+  [Global CSS](src/styles/global.css) defines the palette, typography,
+  spacing and controls. The local Latin variable font loads once.
+- [Hamburg content](src/content/hamburg.ts) supplies the examples to the
+  [comparison](src/components/Comparison.astro). Link to the public map
+  with the camera coordinates. Route parameter names can vary by version.
+- [Pages](src/pages) are static. The sitemap discovers Astro pages and
+  excludes the error page. Keep published slugs and the offline anchor stable.
+  The original [article](src/content/hello-openmapx.md) supplies the UUID,
+  author and dates to the [feed builder](src/lib/blog.ts). New articles need
+  a route, an index entry, a feed entry and corresponding test coverage.
+- Product copy was checked against [bb4800e30](https://github.com/OpenMapX/openmapx/tree/bb4800e309f18f438e27eaca1fdaf11bfc6638c8).
+  Check current product source and docs before changing claims. Availability
+  on a particular instance depends on its version, configuration and providers.
 
-## Brand
+### Hamburg captures and credits
 
-Primary color is the `--immich-ui-primary-*` scale in `src/common/theme/theme.css`
-(currently a #207E23 green palette; the `500` step is the exact brand color, and
-steps 50/500/600 are kept in sync with the web app's brand tokens).
-Typeface is Google Sans Flex (OFL, `@fontsource-variable/google-sans-flex`). Logo:
-`src/lib/components/Logo.svelte`. The existing `static/img/screenshot-*.webp`
-files are logo placeholders, not application screenshots, and are not displayed
-on the homepage. Use real, source-credited product captures for future imagery.
+The home and Features pages share [CityView](src/components/CityView.astro).
+Its picture and label open the [tilted canal view](https://openmapx.com/?map=53.54294,9.9926,16.3,-28,55).
+Set the intrinsic image dimensions in [Capture](src/components/Capture.astro).
+Keep its 40rem breakpoint aligned with [MapCredits](src/components/MapCredits.astro).
+Every capture credits OpenMapTiles and OpenStreetMap contributors.
+Routes also credit BRouter, Valhalla or Transitous and its data sources.
 
-## Content maintenance
+| Capture | Up to 40rem | Above 40rem |
+| --- | --- | --- |
+| Canal | 560 × 540, base credits only | 1440 × 900, add DWD via Bright Sky (modified data) |
+| Home routes | 450 × 780, add Mapterhorn | 1440 × 900, add DWD via Bright Sky (modified data) |
+| Features transit | 450 × 780, add Mapterhorn | 450 × 780, add Mapterhorn |
 
-Keep claims about implemented code separate from public releases, regional
-availability, and runtime acceptance. The product repository, rather than this
-site's older roadmap, is the authority for feature status. Update `static/sitemap.xml` when
-adding or removing pages and blog posts; `robots.txt` points crawlers to it.
+## Interaction and performance checks
 
-Before deploying, fill in and verify the operator details in `.env`. The log
-retention value only publishes a period in the notice; it does not configure
-log deletion. Confirm hosting arrangements, retention enforcement, and any
-required legal disclosures against the actual deployment. This repository
-cannot establish those facts.
+Only the comparison imports the [UI SDK](https://github.com/vercel-labs/ui).
+Read the installed `@ui-sdk/web/docs/llms.txt` and `docs/components/tabs.md`
+when updating the paired core and web packages. Native buttons inside
+`ui-tabs` receive keyboard behaviour and ARIA relationships from the SDK.
+The first picture renders immediately in HTML. Other pictures stay in
+templates until selection. With scripts disabled, all three are in the document.
+The SDK test bridge runs only in the Node tests.
 
-## License
+The [Modern Web Guidance source](https://github.com/GoogleChrome/modern-web-guidance-src)
+documents the CLI. The redesign used focused searches including the following.
 
-This project includes code from immich-app/static-pages (MIT); see `LICENSE`.
+```sh
+npx -y modern-web-guidance@1.0.4 search "serve responsive images"
+npx -y modern-web-guidance@1.0.4 search "switch dark mode"
+npx -y modern-web-guidance@1.0.4 search "implement accessible tabs"
+npx -y modern-web-guidance@1.0.4 retrieve "responsive-design,optimize-image-priority,typography"
+npx -y modern-web-guidance@1.0.4 retrieve "navbar,tabs,accessibility,dark-mode-toggle"
+npx -y modern-web-guidance@1.0.4 legacy-scan src
+```
+
+The initial scan flagged the class-based theme override. The new head script
+sets the colour scheme before paint, and CSS follows the system by default.
+The repeat scan reported zero findings across 38 qualified guides. The scan
+covers a subset of the guidance. Check these behaviours in a browser too.
+
+1. At 320, 390, 768, 1024, 1280 and 1440 CSS pixels, inspect both themes,
+   reflow at 200% zoom and check that all map corners and source lines fit.
+   On home and Features, check both sides of 40rem against the table above.
+   Throttle image loading and confirm the canal picture reserves its space.
+   Check that the picture and label form one focusable link to the tilted map.
+2. Check the skip link, visible focus, native menu dismissal with Escape,
+   system preference changes and a persisted override after reload. Repeat
+   with storage blocked, reduced motion and scripting disabled.
+3. Tab to the mode group. Check arrow keys, Home, End and touch. Confirm
+   the selected state, label, panel and caption with a screen reader.
+4. With an empty cache, confirm the hero has high priority and only the
+   active journey picture loads until another mode is selected. Check that
+   only the matching canal image loads and the tab icon uses `favicon.ico`.
+   All resources come from the website. No map provider requests are needed.
+
+## Operator details and packaging
+
+Copy [.env.example](.env.example) to `.env` and fill in the public
+`PUBLIC_LEGAL_*` values on the build host. The site deliberately renders
+visible placeholders for missing operator details. Keep real details out of
+source control. Check the legal pages before publishing. The retention value
+only changes the notice. Verify log deletion, hosting arrangements and the
+applicable disclosures separately.
+
+```sh
+docker build -t openmapx-landing .
+```
+
+The build stage reads `.env` and the final image receives only the generated
+site and [nginx configuration](nginx.conf). Rebuild after changing any value.
+The [Compose configuration](docker-compose.yml) expects the existing external
+`docker_openmapx` network and Traefik. Static hosts need equivalent rules for
+`/milestones` and a custom 404 response. See [the redirects file](public/_redirects).

@@ -1,0 +1,21 @@
+---
+import { city } from '../content/hamburg';
+import Capture from './Capture.astro';
+import MapCredits from './MapCredits.astro';
+import Icon from './Icon.astro';
+---
+<figure>
+  <a href={city.url} aria-label="Explore Hamburg’s canals in OpenMapX">
+    <Capture kind="city" {...city} />
+    <span class="text-link">Explore Hamburg’s canals<Icon name="external" /></span>
+  </a>
+  <figcaption><MapCredits kind="city" /></figcaption>
+</figure>
+
+<style>
+  figure { min-width: 0; }
+  a { display: block; text-decoration: none; border-radius: var(--radius); }
+  .text-link { margin-block-start: .5rem; }
+  a:hover .text-link { text-decoration: underline; }
+  figcaption { margin-block-start: .25rem; }
+</style>

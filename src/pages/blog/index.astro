@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro';
+import { brand, feeds } from '../../site';
+import { post } from '../../lib/blog';
+import { dateLabel } from '../../lib/date';
+---
+<Site title="Blog" description={`News and updates from ${brand.name}.`}>
+  <div class="wrap blog">
+    <h1>{brand.name} Blog</h1>
+    <article>
+      <time datetime={post.publishedAt}>{dateLabel(post.publishedAt)}</time>
+      <h2><a href={post.path}>{post.title}</a></h2>
+      <p>{post.description}</p>
+    </article>
+    <nav aria-label="Subscribe">
+      <strong>Subscribe</strong>
+      {feeds.map(([title, type, href]) => <a {href} {type}>{title}</a>)}
+    </nav>
+  </div>
+</Site>
+
+<style>
+  .blog { padding-block: var(--space); max-width: 48rem; }
+  article { margin-block: 4rem; }
+  h2 { margin: .75rem 0; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a:hover { color: var(--link); }
+  p, time { color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+</style>

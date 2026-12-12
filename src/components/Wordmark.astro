@@ -1,0 +1,26 @@
+---
+import { brand } from '../site';
+---
+<a class="wordmark" href="/">
+  <img src={brand.mark} width="36" height="36" alt="" />
+  {brand.name}
+</a>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--ink);
+    font-size: 1.5rem;
+    letter-spacing: -.055em;
+    font-weight: 720;
+    text-decoration: none;
+    min-block-size: 2.75rem;
+  }
+
+  @media (width < 25rem) {
+    .wordmark { font-size: 1.3rem; }
+    img { width: 1.9rem; }
+  }
+</style>

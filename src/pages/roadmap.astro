@@ -1,0 +1,13 @@
+---
+import Article from '../layouts/Article.astro';
+import Icon from '../components/Icon.astro';
+import { links } from '../site';
+---
+<Article title="Roadmap" description="OpenMapX is experimental. Features and coverage vary by region, release and the services each server runs.">
+  <h2>What can I use today?</h2>
+  <p>See the <a href="/features">feature guide</a> for common tasks and the <a href="/download">web app instructions</a> for installation and offline limits.</p>
+  <p>Check the release notes for changes in a specific version. Ask your server operator which version and providers are in use.</p>
+  <a class="text-link" href={links.releases}>Browse releases<Icon name="external" /></a>
+  <h2>What’s in progress?</h2>
+  <p>Follow <a href={links.issues}>open issues</a> to see what people are investigating. If a feature would make a difference to your daily trip, <a href={links.discussions}>describe it in a discussion</a>.</p>
+</Article>

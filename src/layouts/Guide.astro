@@ -1,0 +1,39 @@
+---
+import Site from './Site.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<Site {title} {description}>
+  <div class="wrap guide">
+    <header>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <div class="actions"><slot name="actions" /></div>
+    </header>
+    <slot />
+  </div>
+</Site>
+
+<style>
+  .guide {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--space);
+    --gap: clamp(3rem, 6vw, 5.5rem);
+    display: grid;
+    gap: var(--gap);
+  }
+  header { max-width: 46rem; }
+  header p { margin-block: 1.25rem 1.7rem; max-width: 54ch; }
+  .guide :global(section) { scroll-margin-block: 1.25rem; }
+  .guide :global(.split) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 5vw;
+  }
+  .guide :global(.steps) { display: grid; gap: 2rem; }
+  .guide :global(.steps h2) { font-size: clamp(1.45rem, 1.1rem + .9vw, 2rem); letter-spacing: -.035em; }
+  .guide :global(.steps p) { color: var(--muted); max-width: 60ch; margin-block-start: .6rem; }
+  .guide :global(.steps .text-link) { margin-block-start: .45rem; }
+  @media (width <= 48rem) {
+    .guide :global(.split) { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  }
+</style>

@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/public';
+const env = import.meta.env;
 
 /**
  * Operator / legal details for the Legal Notice, Privacy Policy and Terms.
