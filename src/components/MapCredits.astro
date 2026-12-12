@@ -1,16 +1,17 @@
 ---
 interface Props {
   credit?: { label: string; url: string };
+  mobileOnly?: boolean;
   desktopOnly?: boolean;
 }
-const { credit, desktopOnly } = Astro.props;
+const { credit, mobileOnly, desktopOnly } = Astro.props;
 ---
 <small class="credits">
   <a href="https://openmaptiles.org/">© OpenMapTiles</a>,
-  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>{credit && <>, <a href={credit.url}>{credit.label}</a></>}{(
+  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>{credit && <>, <a href={credit.url}>{credit.label}</a></>}{!mobileOnly && (
     <span class:list={{ desktop: !desktopOnly }}>, <a href="https://www.dwd.de/">DWD</a> via <a href="https://brightsky.dev/">Bright Sky</a> (modified data)</span>
   )}{!desktopOnly && (
-    <span class="mobile">, <a href="https://mapterhorn.com/attribution/">Mapterhorn</a></span>
+    <span class:list={{ mobile: !mobileOnly }}>, <a href="https://mapterhorn.com/attribution/">Mapterhorn</a></span>
   )}
 </small>
 

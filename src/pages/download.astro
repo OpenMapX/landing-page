@@ -1,0 +1,36 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Icon from '../components/Icon.astro';
+import { brand, links } from '../site';
+---
+<Guide title="Use the web app" description="Visit openmapx.com in your browser to start exploring. You can search and plan a trip without an account. Sign in to keep lists or prepare offline maps.">
+  <Fragment slot="actions">
+    <a class="button" href={brand.app}>Open the map<Icon name="external" /></a>
+    <a class="text-link" href={links.use}>Read the map guide<Icon name="external" /></a>
+  </Fragment>
+
+  <div class="split">
+    <section>
+      <h2>Install from your browser</h2>
+      <p>Look for the install option in the app’s main menu or in your browser. The wording and availability depend on the device.</p>
+      <p>Installing adds a shortcut to the web app. Download map areas separately before you travel.</p>
+    </section>
+    <section id="offline">
+      <h2>Before you go offline</h2>
+      <ol>
+        <li>On a server with compatible map data, sign in and open <strong>Offline maps</strong>.</li>
+        <li>Choose <strong>Download a new area</strong>. Select the region and zoom levels, then start the download. Check that it’s ready on this device.</li>
+        <li>Plan your walk, ride or drive and start navigation while you’re online.</li>
+      </ol>
+      <p>You can continue the route offline. Planning a new route, rerouting and checking live departures need a connection. Clearing browser data can remove downloads.</p>
+      <a class="text-link" href={links.offline}>Read about offline maps<Icon name="external" /></a>
+    </section>
+  </div>
+</Guide>
+
+<style>
+  p, ol { margin-block: 1.25rem; color: var(--muted); }
+  ol { padding-inline-start: 1.25rem; }
+  li { padding-inline-start: .4rem; margin-block-end: .8rem; }
+  li::marker { color: var(--link); font-weight: 650; }
+</style>
