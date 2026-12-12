@@ -5,13 +5,14 @@ docker compose config --quiet
 image="openmapx-landing-check:$$"
 container=''
 cleanup() {
-  if [ -n "$container" ]; then docker stop "$container" >/dev/null; fi
+  # Wait for removal before deleting the image. Auto-removal can outlive docker stop.
+  if [ -n "$container" ]; then docker rm --force "$container" >/dev/null; fi
   docker image rm "$image" >/dev/null
 }
 docker build --quiet -t "$image" .
 trap cleanup EXIT
 docker run --rm "$image" nginx -t
-container=$(docker run --rm -d -p 127.0.0.1::80 "$image")
+container=$(docker run -d -p 127.0.0.1::80 "$image")
 base="http://$(docker port "$container" 80/tcp)"
 curl --retry 5 --retry-connrefused -fsS "$base/" -o /dev/null
 
