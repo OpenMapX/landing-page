@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "pnpm build && node --test"
+    "test": "pnpm build && node --test",
+    "test:container": "sh tests/container.sh"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",
